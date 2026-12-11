@@ -1,0 +1,19 @@
+{
+  "name": "veripress",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Decentralised publishing & content verification platform (Solidity, IPFS, TypeScript)",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test",
+    "abi": "node scripts/export-abi.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev:api": "npm run dev -w @veripress/api",
+    "dev:web": "npm run dev -w @veripress/web",
+    "cli": "npm run cli -w @veripress/sdk --"
+  }
+}
