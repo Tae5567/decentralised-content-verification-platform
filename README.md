@@ -62,7 +62,6 @@ flowchart LR
 
 **Gas** (from `forge test --gas-report`): `createPublication` ≈ 307k, `publishVersion` ≈ 268k (both dominated by storing two CID strings), `setEditor` ≈ 53k, `retractPublication` ≈ 54k, `findByHash` / `verify` are free `view` calls.
 
-**Tests** ([`contracts/test`](contracts/test)): 52 unit tests (every revert path and event), 5 fuzz tests (1,000 runs each; 5,000 in CI), and 5 stateful invariants (16k random calls each) that keep a ghost copy of the expected history and assert it's never rewritten, version counts match, no hash is ever registered twice, and the content index stays consistent.
 
 ```
 | File                       | % Lines           | % Statements      | % Branches      | % Funcs         |

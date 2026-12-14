@@ -5,9 +5,7 @@ pragma solidity 0.8.28;
 /// @notice Interface for VeriPress: an on-chain registry of content ownership,
 ///         IPFS identifiers and append-only publication histories.
 interface IPublishingRegistry {
-    /*//////////////////////////////////////////////////////////////
-                                 TYPES
-    //////////////////////////////////////////////////////////////*/
+    // TYPES
 
     /// @dev Packed into two storage slots.
     struct Publication {
@@ -38,9 +36,7 @@ interface IPublishingRegistry {
         uint32 version;
     }
 
-    /*//////////////////////////////////////////////////////////////
-                                 EVENTS
-    //////////////////////////////////////////////////////////////*/
+    // EVENTS
 
     event PublicationCreated(uint256 indexed publicationId, address indexed owner);
 
@@ -60,10 +56,7 @@ interface IPublishingRegistry {
     event PublicationRetracted(uint256 indexed publicationId, address indexed by, string reason);
     event OpenPublishingSet(bool enabled);
 
-    /*//////////////////////////////////////////////////////////////
-                                 ERRORS
-    //////////////////////////////////////////////////////////////*/
-
+    // ERRORS
     error NotPublisher(address account);
     error NotPublicationOwner(uint256 publicationId, address account);
     error NotAuthorizedForPublication(uint256 publicationId, address account);
@@ -77,9 +70,7 @@ interface IPublishingRegistry {
     error InvalidAddress();
     error EmptyReason();
 
-    /*//////////////////////////////////////////////////////////////
-                              WRITE FUNCTIONS
-    //////////////////////////////////////////////////////////////*/
+    // WRITE FUNCTIONS
 
     function createPublication(bytes32 contentHash, string calldata contentCid, string calldata metadataCid)
         external
@@ -97,10 +88,7 @@ interface IPublishingRegistry {
     function acceptPublicationOwnership(uint256 publicationId) external;
     function retractPublication(uint256 publicationId, string calldata reason) external;
 
-    /*//////////////////////////////////////////////////////////////
-                              VIEW FUNCTIONS
-    //////////////////////////////////////////////////////////////*/
-
+    //VIEW FUNCTIONS
     function totalPublications() external view returns (uint256);
     function getPublication(uint256 publicationId) external view returns (Publication memory);
     function getVersion(uint256 publicationId, uint32 version) external view returns (Version memory);

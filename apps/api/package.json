@@ -1,0 +1,30 @@
+{
+  "name": "@veripress/api",
+  "version": "1.0.0",
+  "description": "VeriPress API: on-chain event indexer (PostgreSQL), search/history REST API and IPFS upload proxy",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/index.ts",
+    "start": "tsx --env-file-if-exists=../../.env src/index.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@veripress/sdk": "*",
+    "cors": "^2.8.5",
+    "ethers": "^6.13.4",
+    "express": "^5.1.0",
+    "multiformats": "^13.3.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

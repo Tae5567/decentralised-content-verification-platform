@@ -104,9 +104,7 @@ contract PublishingRegistry is IPublishingRegistry, AccessControlDefaultAdminRul
         emit OpenPublishingSet(openPublishing_);
     }
 
-    /*//////////////////////////////////////////////////////////////
-                           PUBLICATION WRITES
-    //////////////////////////////////////////////////////////////*/
+    // PUBLICATION WRITES
 
     /// @inheritdoc IPublishingRegistry
     function createPublication(bytes32 contentHash, string calldata contentCid, string calldata metadataCid)
@@ -210,9 +208,7 @@ contract PublishingRegistry is IPublishingRegistry, AccessControlDefaultAdminRul
         emit PublicationRetracted(publicationId, msg.sender, reason);
     }
 
-    /*//////////////////////////////////////////////////////////////
-                              ADMIN WRITES
-    //////////////////////////////////////////////////////////////*/
+    // ADMIN WRITES
 
     function setOpenPublishing(bool enabled) external onlyRole(DEFAULT_ADMIN_ROLE) {
         openPublishing = enabled;
@@ -227,9 +223,7 @@ contract PublishingRegistry is IPublishingRegistry, AccessControlDefaultAdminRul
         _unpause();
     }
 
-    /*//////////////////////////////////////////////////////////////
-                                 VIEWS
-    //////////////////////////////////////////////////////////////*/
+    // VIEWS
 
     /// @inheritdoc IPublishingRegistry
     function totalPublications() external view returns (uint256) {
@@ -302,9 +296,7 @@ contract PublishingRegistry is IPublishingRegistry, AccessControlDefaultAdminRul
         return openPublishing || hasRole(PUBLISHER_ROLE, account);
     }
 
-    /*//////////////////////////////////////////////////////////////
-                                INTERNAL
-    //////////////////////////////////////////////////////////////*/
+    // INTERNAL
 
     function _appendVersion(
         uint256 publicationId,
